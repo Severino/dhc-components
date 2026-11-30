@@ -1,10 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/vue3';
 
-import ResizableColumns from './ResizableColumns.vue';
+import ResizableTracks from './ResizableTracks.vue';
 import { reactive } from 'vue';
+import { TrackDefinition } from 'src/types/Layout.ts';
 
-const meta: Meta<typeof ResizableColumns> = {
-    component: ResizableColumns,
+const meta: Meta<typeof ResizableTracks> = {
+    component: ResizableTracks,
     parameters: {
         layout: 'fullscreen',
     }
@@ -12,24 +13,9 @@ const meta: Meta<typeof ResizableColumns> = {
 
 export default meta;
 
-type Story = StoryObj<typeof ResizableColumns>;
+type Story = StoryObj<typeof ResizableTracks>;
 
-export const Default: Story = {
-    args: {
-        // Add additional args
-        columnsClasses: ['p-5']
-    },
-    render: (args: any) => ({
-        components: { ResizableColumns },
-        setup() {
-            const vModel = reactive([
-                { name: 'column-1', width: 100, style: 'background-color: #f00', minWidth: 70 },
-                { name: 'column-2', width: 200, minWidth: 70 },
-                { name: 'column-3', width: 300, style: 'background-color: #00f', minWidth: 70, maxWidth: 300 },
-            ]);
-            return { args, vModel };
-        },
-        template: `<ResizableColumns v-bind="args" v-model="vModel" style="height: 100vh">
+const lineTemplate = `<ResizableTracks v-bind="args" v-model="vModel" style="height: 100vh">
         <template #column-1>
             <h2 style="margin-bottom:3rem;">Die Verwandlung</h2>
         
@@ -58,6 +44,43 @@ export const Default: Story = {
 <p>»Ist das nicht möglich?« fragte K. gleichmütig. »Warum haben Sie mich also geweckt?«</p>
 <p>Nun geriet aber der junge Mann außer sich. »Landstreichermanieren!« rief er. »Ich verlange Respekt vor der gräflichen Behörde! Ich habe Sie deshalb geweckt, um Ihnen mitzuteilen, daß Sie sofort das gräfliche Gebiet verlassen müssen.«</p>
         </template>
-    </ResizableColumns>`,
+    </ResizableTracks>`
+
+export const Default: Story = {
+    args: {
+        // Add additional args
+        trackClasses: ['p-5']
+    },
+    render: (args: any) => ({
+        components: { ResizableTracks },
+        setup() {
+            const vModel = reactive<Array<TrackDefinition>>([
+                { name: 'column-1', size: 100, style: { backgroundColor: "#f00"}, minSize: 70 },
+                { name: 'column-2', size: 200, minSize: 70 },
+                { name: 'column-3', size: 300, style: {backgroundColor: "#00f"}, minSize: 70, maxSize: 300 },
+            ]);
+            return { args, vModel };
+        },
+        template: lineTemplate
+    }),
+};
+
+export const Rows: Story = {
+    args: {
+        // Add additional args
+        trackClasses: ['p-5'],
+        rows: true,
+    },
+    render: (args: any) => ({
+        components: { ResizableTracks },
+        setup() {
+            const vModel = reactive<Array<TrackDefinition>>([
+                { name: 'column-1', size: 100, style: { backgroundColor: "#f00"}, minSize: 70 },
+                { name: 'column-2', size: 200, minSize: 70 },
+                { name: 'column-3', size: 300, style: {backgroundColor: "#00f"}, minSize: 70, maxSize: 300 },
+            ]);
+            return { args, vModel };
+        },
+        template: lineTemplate
     }),
 };

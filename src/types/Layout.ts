@@ -2,11 +2,11 @@ import type { Component } from 'vue';
 import { CSS } from './Common';
 
 
-export type ColumnDefinition = {
+export type TrackDefinition = {
     name: string;
-    width: number;
-    minWidth?: number;
-    maxWidth?: number;
+    size: number;
+    minSize?: number;
+    maxSize?: number;
     style?: CSS;
 }
 

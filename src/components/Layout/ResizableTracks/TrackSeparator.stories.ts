@@ -1,14 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/vue3';
 
-import ColumnSeparator from './ColumnSeparator.vue';
+import TrackSeparator from './TrackSeparator.vue';
 
-const meta: Meta<typeof ColumnSeparator> = {
-    component: ColumnSeparator,
+const meta: Meta<typeof TrackSeparator> = {
+    component: TrackSeparator,
 };
 
 export default meta;
 
-type Story = StoryObj<typeof ColumnSeparator>;
+type Story = StoryObj<typeof TrackSeparator>;
 
 const containerStyle = {
     position: 'relative',
@@ -32,10 +32,10 @@ export const Default: Story = {
         // Add props here
     },
     render: (args: any) => ({
-        components: { ColumnSeparator },
+        components: { TrackSeparator },
         setup() {
             return { args };
         },
-        template: `<div style="${applyInlineStyles(containerStyle)}"><ColumnSeparator v-bind="args" /></div>`,
+        template: `<div style="${applyInlineStyles(containerStyle)}"><TrackSeparator v-bind="args" /></div>`,
     }),
 };
